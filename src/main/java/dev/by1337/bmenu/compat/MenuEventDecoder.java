@@ -2,6 +2,7 @@ package dev.by1337.bmenu.compat;
 
 import dev.by1337.bmenu.event.MenuEventContext;
 import dev.by1337.bmenu.event.MenuEvents;
+import dev.by1337.bmenu.factory.MenuCodecs;
 import dev.by1337.bmenu.handler.input.PlayerNumberInput;
 import dev.by1337.bmenu.handler.input.PlayerStringInput;
 import dev.by1337.edsl.EventHandler;
@@ -24,6 +25,8 @@ import java.util.regex.Pattern;
 /** The only interpreter of historical BMenu event syntax. No global break state. */
 public final class MenuEventDecoder extends EventHandlerDecoder {
     private static final YamlDecoder<CheckHandler> CHECKS = CheckHandler.decoder();
+    private static final YamlDecoder<Map<String, String>> MENU_ARGUMENTS =
+            YamlDecoder.mapOf(YamlDecoder.STRING, MenuCodecs.MULTI_LINE_STRING.asDecoder());
 
     public MenuEventDecoder() {
         super((ctx, yaml) -> new MenuEventDecoder().decodeRequirement(ctx, yaml));
@@ -91,7 +94,9 @@ public final class MenuEventDecoder extends EventHandlerDecoder {
             return PlayerStringInput.DECODER.decode(ctx, value).map(MenuEvents::input);
         }
         if (value.isMap() && (command.equals("open") || command.equals("back") || command.equals("back_or_open"))) {
-            command += "_with_args";
+            // Historical menu arguments flatten nested lists (e.g. lore aliases) into lines.
+            return MENU_ARGUMENTS.decode(ctx, value)
+                    .flatMap(params -> super.decodeCommand(ctx, command + "_with_args", YamlValue.wrap(params)));
         }
         return super.decodeCommand(ctx, command, value);
     }

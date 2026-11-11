@@ -153,7 +153,7 @@ public class MenuCommands {
                                 }
                         )
                 )
-                .sub(new Command<ExecuteContext>("open_with_args").executor(
+                .sub(new Command<ExecuteContext>("open_with_args").aliases("[open_with_args]").executor(
                         new ArgumentParamsMap<>("params"),
                         (v, params) -> {
                             if (params == null) throw new CommandMsgError("Use: open: {menu: <menu>}");
@@ -168,7 +168,7 @@ public class MenuCommands {
                             m.open();
                         })
                 )
-                .sub(new Command<ExecuteContext>("back_with_args").executor(
+                .sub(new Command<ExecuteContext>("back_with_args").aliases("[back_with_args]").executor(
                         new ArgumentParamsMap<>("params"),
                         (v, params) -> {
                             if (params == null) throw new CommandMsgError("Use: back: {}");
@@ -177,7 +177,7 @@ public class MenuCommands {
                             menu.reopen();
                         })
                 )
-                .sub(new Command<ExecuteContext>("back_or_open_with_args").executor(
+                .sub(new Command<ExecuteContext>("back_or_open_with_args").aliases("[back_or_open_with_args]").executor(
                         new ArgumentParamsMap<>("params"),
                         (v, params) -> {
                             if (params == null) throw new CommandMsgError("Use: back_or_open: {menu: <menu>}");
