@@ -7,6 +7,7 @@ import dev.by1337.bmenu.util.math.FastExpressionParser;
 import dev.by1337.plc.PlaceholderResolver;
 import dev.by1337.plc.PlaceholderSyntax;
 import dev.by1337.plc.Placeholders;
+import dev.by1337.vault.Economy;
 import dev.by1337.yaml.YamlMap;
 import dev.by1337.yaml.YamlValue;
 import dev.by1337.yaml.codec.DataResult;
@@ -127,17 +128,26 @@ public class LegacyItemNormalizer {
                 .and(new PlaceholderResolver<>() {
                     @Override
                     public boolean has(String key, PlaceholderSyntax format) {
-                        return key.equals("math");
+                        return key.equals("math") || key.equals("format");
                     }
 
                     @Override
                     public @Nullable String resolve(String key, String params, @Nullable Void ctx, PlaceholderSyntax format) {
                         if (params.contains("%") || params.contains("{") || params.contains("rnd"))
                             return null; // сейчас не известны некоторые плейсы или юзается рандом
-                        try {
-                            return String.valueOf(FastExpressionParser.parse(params));
-                        } catch (FastExpressionParser.MathFormatException e) {
-                            log.error(e.getMessage(), e);
+                        if (key.equals("math")){
+                            try {
+                                return String.valueOf(FastExpressionParser.parse(params));
+                            } catch (FastExpressionParser.MathFormatException e) {
+                                log.error(e.getMessage(), e);
+                            }
+                        }else {
+                            try {
+                                var l = Long.parseLong(params);
+                                return Economy.formatCents(Economy.toCents(l));
+                            }catch (NumberFormatException e) {
+                                log.error(e.getMessage(), e);
+                            }
                         }
                         return null;
                     }

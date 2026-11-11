@@ -112,8 +112,8 @@ class MenuTextCommandsTest {
         var field = Bukkit.class.getDeclaredField("server");
         field.setAccessible(true);
         Object previous = field.get(null);
-        Server server = (Server) Proxy.newProxyInstance(getClass().getClassLoader(), new Class<?>[]{ Server.class },
-                (proxy, method, args) -> method.getName().equals("getOnlinePlayers") ? List.of(first, second) : null);
+        Server server = org.mockito.Mockito.mock(Server.class);
+        org.mockito.Mockito.doReturn(List.of(first, second)).when(server).getOnlinePlayers();
         try (var context = ExecuteContext.of(menu(first))) {
             context.eventContext();
             field.set(null, server);
@@ -186,8 +186,8 @@ class MenuTextCommandsTest {
         var field = Bukkit.class.getDeclaredField("server");
         field.setAccessible(true);
         Object previous = field.get(null);
-        Server server = (Server) Proxy.newProxyInstance(getClass().getClassLoader(), new Class<?>[]{ Server.class },
-                (proxy, method, args) -> method.getName().equals("getOnlinePlayers") ? List.of(first, second) : null);
+        Server server = org.mockito.Mockito.mock(Server.class);
+        org.mockito.Mockito.doReturn(List.of(first, second)).when(server).getOnlinePlayers();
         try (var context = ExecuteContext.of(menu)) {
             context.eventContext();
             field.set(null, server);

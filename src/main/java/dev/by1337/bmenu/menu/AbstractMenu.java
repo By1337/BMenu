@@ -23,6 +23,7 @@ import dev.by1337.plc.PapiResolver;
 import dev.by1337.bmenu.menu.command.MenuTextCommands;
 import dev.by1337.plc.PlaceholderResolver;
 import dev.by1337.plc.Placeholders;
+import dev.by1337.vault.Economy;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.translation.GlobalTranslator;
 import org.bukkit.NamespacedKey;
@@ -57,6 +58,14 @@ public abstract class AbstractMenu implements Menu {
                 try {
                     return df.format(FastExpressionParser.parse(in));
                 } catch (FastExpressionParser.MathFormatException e) {
+                    log.error(e.getMessage(), e);
+                }
+                return null;
+            }).withParams("format", in -> {
+                try {
+                    var l = Long.parseLong(in);
+                    return Economy.formatCents(Economy.toCents(l));
+                }catch (NumberFormatException e) {
                     log.error(e.getMessage(), e);
                 }
                 return null;
