@@ -7,7 +7,7 @@
 
     <properties>
         <java.version>16</java.version>
-        <bpatch.version>1.0.0</bpatch.version>
+        <bpatch.version>1.0.1</bpatch.version>
         <adventure.test.version>4.26.1</adventure.test.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
